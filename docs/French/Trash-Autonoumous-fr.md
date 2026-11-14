@@ -200,7 +200,7 @@ La gestion des ressources sont très important lorsque on utilise des microcontr
 
 Pour facilitez le débogage du firmware (de ma part), j'ai mis en place un tableau de contrôle dynamique (dashboard). 
 
-Cette interface permet de contrôller Robot-Poubelle depuis votre pc
+Cette interface permet de controler Robot-Poubelle depuis votre pc, consulter l'état de la batterie, 
 
 # Fonctionnement
 
@@ -224,6 +224,8 @@ Ces deux incovénients sont :
 - Pas conçu pour envoyer de gros données (vidéo, flux lourds), mais, dans notre cas, c'est largement suffisant.
 
 - Connaisance en programmation modérer. 
+
+[Plus d'informations, si vous êtes intéresser.](https://www.eukleed.fr/blogbluetooth-ble-le-guide-complet-des-connexions)
 
 # Utilisation
 

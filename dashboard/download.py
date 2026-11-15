@@ -1,5 +1,6 @@
 import requests
 
+# Maybe use urllib.request instead of requests??
 
 class Download:
 
@@ -24,7 +25,7 @@ class Download:
 
       
       self.success = True
-      self.message = f"Repository accessible! (Code HTTP : {responses.status_code})"
+      self.message = f"Repository accessible! (Code HTTP: {responses.status_code})"
       print(self.message)
 
     except requests.exceptions.Timeout:

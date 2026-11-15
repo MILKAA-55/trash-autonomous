@@ -8,8 +8,6 @@ Dashboard version: 1.1
 
 A lid is provided to hide the BOM (components); simply lift the lid up to access the BOMs, insert your finger into the small hole, and lift/reassemble.
 
-![img1](img/Main/18.png)
-
 # BOM (Components):
 
 [Link of the BOM, bought on Aliexpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.best.headerAcount.6.2bb62c25vOnlII&smbPageCode=wishlist-amp&spreadId=9D17F73AD6E3321969CEB72831C0C71B5633AE79CA16C14777869F45B6FCB9BF)
@@ -39,7 +37,7 @@ And the folder pcb, to see the pinout diagram.
 
 # Extra information!
 
-Robot Trash uses "UWB" technology, which allows more accurate localization and positioning, it uses the type TWR. Nevertheless; the number of UWB modules directly influences the system performance. 
+Trash-Autonomous uses "UWB" technology, which allows more accurate localization and positioning, it uses the type TWR. Nevertheless; the number of UWB modules directly influences the system performance. 
 
 # How does UWB TWR work?:
 
@@ -77,8 +75,4 @@ Thanks also to @treguy and @arkelange (Discord) for their help on FreeCAD.
 
 And thank you to the people who supported me during the development of this project. 
 
-I use FreeCAD btw.
-
 ![CAD Preview](img/Main/21.png)
-
-

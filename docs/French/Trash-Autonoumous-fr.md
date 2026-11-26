@@ -171,21 +171,25 @@ Aussi, il y a un couvercle pour cacher le BOM (les composants) qui seront stock�
 ![img](/img/Main/cover1.png)
 ![img](/img/Main/cover2.png)
 
+
+# Fonctionnement Global & UWB TWR :
+
+Si vous êtes interesser ou même curieux à propos du fonctionnement global (ou uwb), référez-vous sur le plan de construction du software : `plan-build.md`.
+
 # Pratique :  
 
 # Architecture Logiciel : 
 
 - `uwb.py` : Pour la logique/communication entre les modules uwb. 
+- `navigation.py` : Logique de navigation (avec capteurs ultrasons).
 - `btn.py` : Pour la logique du bouton de la station.
 - `boot.py`: Premier script/fichier au démarrage.
 - `core/driver.py` : Communication au driver. 
 - `config.py` : Règlages des valeurs (exemple pour la vitesse).
-- `core/` :  
 
-Pas fini...
 
 > [!NOTE]
-> Tous ces fichiers (à part eux les plus simple, exemple config.py) proposent des commentaires (uniquement en anglais) pour facilitez la compréhension. 
+> Tous ces fichiers (à part les plus simple, exemple config.py) proposent des commentaires (uniquement en anglais) pour facilitez la compréhension. 
 
 
 > [!NOTE]
@@ -195,53 +199,6 @@ Pas fini...
 **# Pourquoi je n'ai pas programmé le config en .json?** C'est une très bonne question, déjà, généralement, MicroPython est plus performant que JSON, surtout pour les microcontrôleurs type ESP32, MicroPython gère mieux les ressources et la mémoire que JSON, plus efficace; quant à JSON, dont il a besoin de conversions complexe/lourde. Parser (lire/exploiter des données) du JSON est plus lourd en ressources que MicroPython.
 
 La gestion des ressources sont très important lorsque on utilise des microcontrôleurs.
-
-# Dashboard via PC | Status : En cours...
-
-Pour facilitez le débogage du firmware (de ma part), j'ai mis en place un tableau de contrôle dynamique (dashboard). 
-
-Cette interface permet de controler Robot-Poubelle depuis votre pc, consulter l'état de la batterie, 
-
-# Fonctionnement
-
-Pour former cette liason (récupérer les données en parallèle votre pc), vous devrez d'abord appairez RP. Connectez votre pc au 2e port usb-c de l'ESP32 (de la gauche vers la droite).
-
-![.](/img/Main/port-usbc.png)
-
-> [!NOTE]
-> Les images du logiciel (Dashboard) arriveront bientôt.
-
-Le logiciel Dashboard utilise la technologies BLE (Bluetooth Low Energy), permetant un envoi/réception de petite données, sans surcharger la batterie (de Robot-Poubelle). 
-
-Le BLE repose sur un modèle client/serveur très simple, structuré autour de deux notions clés :
-
-Le serveur (GATT Server / ESP32) : C'est lui qui possède les données (par exemple, les coordonnées UWB, l'état de la batterie ou les capteurs). Il organise ces données en Services (des tiroirs thématiques) et en Characteristics (les données précises, comme une valeur de distance).
-
-Le client (GATT Client / Dashboard) : C'est lui qui vient se connecter au serveur pour lire, écrire ou s'abonner aux changements d'une caractéristique (via un mécanisme appelé Notifications). Dès que l'ESP32 a une nouvelle coordonnée à envoyer, il pousse la notification au PC instantanément.
-
-Ces deux incovénients sont : 
-
-- Pas conçu pour envoyer de gros données (vidéo, flux lourds), mais, dans notre cas, c'est largement suffisant.
-
-- Connaisance en programmation modérer. 
-
-[Plus d'informations, si vous êtes intéresser.](https://www.eukleed.fr/blogbluetooth-ble-le-guide-complet-des-connexions)
-
-# Utilisation
-
-1. Télécharger `TA-Setup.exe` depuis `/dashboard`.
-2. Lancez `TA-Setup.exe` et suivez les consignes.
-3. Ouvrez `TA.exe` si disponible, connectez votre pc aux 2e port usb-c de l'ESP32, et appuyez sur "Téléverser le code", patientez et suivez les consignes.
-4. Voilà ! Maintenant profitez agréablement du dashboard.
-
-> [!NOTE]
-> Logiciel uniquement disponible en anglais, désolé...
-
-# Système de mise à jour du Dashboard
-
-Pour mettre à jour le Dashboard de Robot-Poubelle, la manière est peu élégante et intuitive. C'est très complexe, et je n'ai pas le temps pour en consacrer. 
-
-C'est pour cela, que je vous conseille vivement, de consulter la README du dépot, et regarder la section "Dashboard version:" et de comparez votre numéro de version disponible sur l'interface et celle de la README.
 
 # Modélisation 3d/CAO (Conception assisté par ordinateur) : 
 
